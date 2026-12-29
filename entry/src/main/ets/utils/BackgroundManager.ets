@@ -126,7 +126,7 @@ export class BackgroundManager {
     const targetPath = context.filesDir + '/background_' + Date.now().toString() + '.jpg';
     let sourceFile: fileIo.File | undefined = undefined;
     try {
-      sourceFile = fileIo.openSync(uri, fileIo.OpenMode.READ_ONLY);
+      sourceFile = await fileIo.open(uri, fileIo.OpenMode.READ_ONLY);
       await fileIo.copyFile(sourceFile.fd, targetPath);
       return fileUri.getUriFromPath(targetPath);
     } catch (error) {
@@ -134,7 +134,7 @@ export class BackgroundManager {
       return '';
     } finally {
       if (sourceFile !== undefined) {
-        fileIo.closeSync(sourceFile);
+        await fileIo.close(sourceFile);
       }
     }
   }
